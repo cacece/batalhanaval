@@ -15,6 +15,13 @@ def salvar_jogo(nome_arquivo, tabuleiro, navios_info):
             posicoes_str = ";".join([f"{p[0]},{p[1]}" for p in navio_info["posicoes"]])
             arquivo.write(f"{posicoes_str}\n")
 
+        """
+        Guarda as informações do jogo anterior
+        Como linhas e colunas atacadas
+        E embarcações afundadas ou não
+
+        """
+
 
 def carregar_jogo(nome_arquivo):
     with open(nome_arquivo, "r") as arquivo:

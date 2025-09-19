@@ -10,10 +10,16 @@ class TkinterGameUI:
         self.linhas = linhas
         self.colunas = colunas
         self.jogo = JogoLogica(linhas, colunas)
-        
+        """
+        Cria o tabuleiro inicial para começar o jogo
+        """
         self.buttons = []
         self.setup_ui()
         self.novo_jogo()
+
+        """
+        Mostra o HUD inicial do jogo, com novo jogo e carregar jogo
+        """
 
     def setup_ui(self):
         self.master.title("Batalha Naval")
@@ -26,6 +32,9 @@ class TkinterGameUI:
             tk.Label(board_frame, text=letra, font=("Arial", 12, "bold")).grid(row=0, column=c+1)
         for r in range(self.linhas):
             tk.Label(board_frame, text=str(r+1), font=("Arial", 12, "bold")).grid(row=r+1, column=0)
+        """
+        Mostra a posição em letras e números das linhas e colunas do tabuleiro
+        """
 
         self.buttons = []
         for r in range(self.linhas):
@@ -36,6 +45,11 @@ class TkinterGameUI:
                 button.grid(row=r+1, column=c+1)
                 row_buttons.append(button)
             self.buttons.append(row_buttons)
+
+            """
+            Mostra as linhas não marcadas ainda pelo usuario em forma de ~
+
+            """
 
         control_frame = tk.Frame(self.master, padx=10, pady=10)
         control_frame.grid(row=1, column=0)
@@ -52,8 +66,15 @@ class TkinterGameUI:
         btn_sair = tk.Button(control_frame, text="Sair", command=self.sair_jogo)
         btn_sair.pack(side=tk.LEFT, padx=5)
 
+        """
+        Melhora o design do HUD para ficar mais organizado
+        """
+
     def handle_click(self, linha, coluna):
         resultado, info = self.jogo.atacar(linha, coluna)
+        """
+        Comando para ler o ataque do usuario atraves do click do mouse
+        """
         
         if resultado == "repetido":
             self.message_label.config(text="Posição já atacada. Tente outra.")
@@ -69,6 +90,10 @@ class TkinterGameUI:
 
         if resultado == "afundou":
             self.message_label.config(text=f"Você afundou o {info}!")
+
+            """
+            Verifica a situação atual do jogo, se acertou ou afundou a embarcação
+            """
         
         if self.jogo.verificar_fim_de_jogo():
             messagebox.showinfo("Fim de Jogo", "Parabéns! Você afundou todas as embarcações!")
@@ -89,13 +114,18 @@ class TkinterGameUI:
             self.message_label.config(text="Jogo carregado com sucesso!")
         except FileNotFoundError:
             messagebox.showerror("Erro", "Nenhum jogo salvo encontrado (save.txt).")
-
+        """
+        Verifica se o arquivo existe para carregar o jogo
+        """
     def salvar_jogo_auto(self):
         navios_info = [{
             "nome": n.nome, "tamanho": n.tamanho, 
             "acertos": n.acertos, "posicoes": n.posicao
         } for n in self.jogo.embarcacoes]
         salvar_jogo("save.txt", self.jogo.tabuleiro, navios_info)
+        """
+        Salva o jogo.
+        """
 
     def sair_jogo(self):
         if messagebox.askyesno("Sair", "Deseja salvar o jogo antes de sair?"):
@@ -120,3 +150,7 @@ def iniciar_jogo_grafico():
     
     game_ui = TkinterGameUI(root, linhas, colunas)
     root.mainloop()
+    """
+    Guarda tudo para iniciar o jogo na main.
+
+    """

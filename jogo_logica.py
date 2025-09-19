@@ -23,6 +23,10 @@ class JogoLogica:
         self.posicoes_ocupadas = set()
         self._posicionar_embarcacoes_aleatorias()
 
+        """
+        Reseta as informações anteriores e começa um novo jogo
+        """
+
     def _posicionar_embarcacoes_aleatorias(self):
         max_barcos = (self.linhas * self.colunas) // 20
         num_barcos = random.randint(2, max(2, max_barcos))
@@ -53,6 +57,10 @@ class JogoLogica:
                 for p in posicoes:
                     self.posicoes_ocupadas.add(p)
                 posicionado = True
+        """
+        Posiciona, aleatoriamente, as embarcações no tabuleiro
+
+        """
 
     def atacar(self, linha, coluna):
         if self.tabuleiro[linha, coluna] in ["O", "X"]:
@@ -71,11 +79,22 @@ class JogoLogica:
         if not acertou_algo:
             self.tabuleiro[linha, coluna] = "X"
             return "erro", None
+        """
+        Verifica se afundou ou não uma embarcação
+        """
 
     def verificar_fim_de_jogo(self):
         return all(barco.foi_afundado() for barco in self.embarcacoes)
+    """
+    Fim de jogo após afundar todas as embarcações
+
+    """
 
     def carregar_estado(self, tabuleiro, navios_info):
+        """
+        Carrega o jogo anteriormente salvo pelo usuario
+
+        """
         self.tabuleiro = tabuleiro
         self.embarcacoes = []
         self.posicoes_ocupadas = set()

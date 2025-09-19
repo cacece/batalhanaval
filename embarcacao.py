@@ -5,6 +5,10 @@ class Embarcacao:
         self.posicao = []
         self.acertos = 0
 
+        """
+        Define a classe embarcação
+        """
+
     def definir_posicao(self, posicoes):
         self.posicao = posicoes
 
@@ -14,6 +18,10 @@ class Embarcacao:
                  self.acertos += 1
             return True
         return False
+    """
+    Define se a embarcação foi atacada ou não
+    """
+
 
     def foi_afundado(self):
         return self.acertos == self.tamanho
